@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulangan Harian – Al-Qur'an Hadis Bab 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a4731;
+    --green-mid: #2d7a4f;
+    --green-light: #4aab73;
+    --gold: #c9a227;
+    --gold-light: #f0d06a;
+    --cream: #fdf8ef;
+    --cream-dark: #f5ecd6;
+    --text: #1c1c1c;
+    --text-muted: #555;
+    --white: #ffffff;
+    --red: #c0392b;
+    --shadow: 0 4px 24px rgba(26,71,49,0.13);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, var(--green-dark) 60%, var(--green-mid));
+    color: var(--white);
+    text-align: center;
+    padding: 28px 20px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .site-header .arabesque {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .site-header h1 {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .site-header .subtitle {
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    margin-top: 4px;
+  }
+  .gold-bar { height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); }
+
+  /* ── TIMER BAR ── */
+  #timer-bar-wrap {
+    background: var(--green-dark);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 16px;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    position: sticky; top: 0; z-index: 50;
+  }
+  #timer-display {
+    font-size: 1.15rem;
+    background: var(--gold);
+    color: var(--green-dark);
+    padding: 2px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+  }
+  #timer-progress-wrap {
+    flex: 1; max-width: 240px;
+    height: 7px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px; overflow: hidden;
+  }
+  #timer-progress { height: 100%; background: var(--gold-light); border-radius: 10px; transition: width 1s linear, background 1s; width: 100%; }
+
+  /* ── WRAPPER ── */
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 16px 60px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,162,39,0.18);
+  }
+  .card h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h2 .icon { font-size: 1.5rem; }
+
+  /* ── LOGIN ── */
+  #login-section .card { text-align: center; }
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .class-btn {
+    background: var(--cream-dark);
+    border: 2px solid var(--gold);
+    color: var(--green-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 12px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .18s;
+    line-height: 1.3;
+  }
+  .class-btn:hover, .class-btn.selected {
+    background: var(--green-dark);
+    color: var(--white);
+    border-color: var(--green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26,71,49,0.25);
+  }
+
+  .input-group {
+    text-align: left;
+    margin: 14px 0;
+  }
+  .input-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--green-mid);
+    display: block;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    transition: border .18s;
+    background: var(--cream);
+  }
+  .input-group input:focus {
+    outline: none;
+    border-color: var(--green-mid);
+    background: var(--white);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all .18s;
+    box-shadow: 0 4px 14px rgba(26,71,49,0.3);
+    letter-spacing: .3px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26,71,49,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-top: 10px;
+    min-height: 22px;
+  }
+
+  .code-hint {
+    background: var(--cream-dark);
+    border-left: 4px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: left;
+    margin-top: 14px;
+  }
+  .code-hint strong { color: var(--green-dark); }
+
+  /* ── STUDENT INFO BANNER ── */
+  #student-banner {
+    display: none;
+    background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+    color: var(--white);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #student-banner .sinfo { font-size: 0.92rem; }
+  #student-banner .sinfo strong { font-size: 1rem; display: block; }
+  #student-banner .sclass-tag {
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--cream-dark);
+    border-radius: 10px;
+    height: 10px;
+    margin: 10px 0 4px;
+    overflow: hidden;
+  }
+  #progress-bar { height: 100%; background: linear-gradient(90deg, var(--green-light), var(--gold)); border-radius: 10px; transition: width .3s; width: 0%; }
+  #progress-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-align: right; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .section-label.lots { background: #e8f5ee; color: var(--green-mid); }
+  .section-label.hots { background: #fff3d6; color: #9a6700; }
+
+  /* ── QUESTION ── */
+  .question-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 22px 18px;
+    box-shadow: 0 2px 12px rgba(26,71,49,0.08);
+    border: 1px solid rgba(201,162,39,0.13);
+    margin-bottom: 16px;
+    animation: fadeUp .25s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .question-card.answered { border-left: 4px solid var(--green-light); }
+  .question-card.unanswered-warn { border-left: 4px solid var(--red); background: #fff8f8; }
+
+  .q-num {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .q-num .pts { background: var(--gold-light); color: var(--green-dark); padding: 1px 8px; border-radius: 10px; font-size: 0.7rem; }
+
+  .q-text {
+    font-size: 0.97rem;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .q-text .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    direction: rtl;
+    display: block;
+    text-align: right;
+    margin: 6px 0 2px;
+    color: var(--green-dark);
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 2px solid transparent;
+    transition: all .15s;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .option-label:hover { background: var(--cream-dark); border-color: var(--gold); }
+  .option-label input[type="radio"] { display: none; }
+  .option-letter {
+    min-width: 26px; height: 26px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all .15s;
+    background: var(--cream);
+    margin-top: 1px;
+  }
+  .option-label:has(input:checked) {
+    background: #e8f5ee;
+    border-color: var(--green-mid);
+  }
+  .option-label:has(input:checked) .option-letter {
+    background: var(--green-mid);
+    color: var(--white);
+    border-color: var(--green-mid);
+  }
+
+  /* ── SUBMIT ── */
+  #submit-section {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .summary-box {
+    background: var(--cream-dark);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  .summary-box h3 { font-size: 0.95rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
+  .summary-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 3px 0; color: var(--text-muted); }
+  .summary-row strong { color: var(--text); }
+
+  /* ── RESULT ── */
+  #result-section { display: none; }
+  .result-card {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .result-card .trophy { font-size: 3.5rem; margin-bottom: 10px; }
+  .result-card h2 { font-size: 1.3rem; margin-bottom: 6px; }
+  .score-display {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1;
+    margin: 14px 0 6px;
+  }
+  .score-display sup { font-size: 1.6rem; vertical-align: super; }
+  .score-label { font-size: 0.9rem; opacity: .8; }
+  .result-detail {
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0 0;
+    text-align: left;
+    font-size: 0.88rem;
+  }
+  .result-detail .rrow { display: flex; justify-content: space-between; padding: 3px 0; }
+  .result-detail .rrow strong { color: var(--gold-light); }
+
+  .wa-send-box {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+    text-align: left;
+  }
+  .wa-send-box h3 { font-size: 1rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; }
+  .wa-send-box p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
+
+  .btn-wa {
+    background: #25d366;
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(37,211,102,0.3);
+    transition: all .18s;
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-wa:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+  .sent-confirm {
+    display: none;
+    background: #e8f5ee;
+    border: 2px solid var(--green-light);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    color: var(--green-dark);
+    font-weight: 700;
+    margin-top: 14px;
+  }
+
+  /* review answers */
+  .review-section { margin-top: 24px; }
+  .review-section h3 { font-size: 1rem; font-weight: 800; color: var(--green-dark); margin-bottom: 14px; }
+  .review-q {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    border-left: 4px solid var(--cream-dark);
+  }
+  .review-q.correct { border-left-color: var(--green-light); }
+  .review-q.wrong { border-left-color: var(--red); }
+  .review-q .r-label { font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+  .review-q.correct .r-label { color: var(--green-mid); }
+  .review-q.wrong .r-label { color: var(--red); }
+  .review-q .r-text { color: var(--text); line-height: 1.5; }
+  .review-q .r-ans { margin-top: 6px; font-size: 0.82rem; }
+  .review-q .r-ans span { font-weight: 700; }
+  .review-q .r-ans .correct-ans { color: var(--green-mid); }
+  .review-q .r-ans .wrong-ans { color: var(--red); text-decoration: line-through; }
+
+  /* ── TIMEOUT OVERLAY ── */
+  #timeout-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  #timeout-overlay .to-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: center;
+    max-width: 360px;
+    width: 90%;
+  }
+  #timeout-overlay .to-card h2 { font-size: 1.3rem; color: var(--red); margin: 10px 0; }
+  #timeout-overlay .to-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; }
+
+  /* ── BLUR AWAY ── */
+  .blur-away { filter: blur(3px); pointer-events: none; transition: filter .5s; }
+
+  /* mobile */
+  @media (max-width: 520px) {
+    .card { padding: 20px 14px; }
+    .score-display { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="site-header">
+  <div class="arabesque">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <h1>Ulangan Harian Al-Qur'an Hadis</h1>
+  <div class="subtitle">Bab V: Optimis dan Sabar dalam Menggapai Ampunan Allah Swt. &nbsp;|&nbsp; Kelas VII MTs</div>
+</div>
+<div class="gold-bar"></div>
+
+<!-- TIMER BAR -->
+<div id="timer-bar-wrap">
+  <span>⏱ Sisa Waktu:</span>
+  <div id="timer-display">60:00</div>
+  <div id="timer-progress-wrap"><div id="timer-progress"></div></div>
+</div>
+
+<!-- TIMEOUT OVERLAY -->
+<div id="timeout-overlay">
+  <div class="to-card">
+    <div style="font-size:3rem">⏰</div>
+    <h2>Waktu Habis!</h2>
+    <p>Waktu pengerjaan 60 menit telah berakhir. Jawaban Anda akan dikumpulkan secara otomatis.</p>
+    <button class="btn-primary" onclick="autoSubmit()">Kumpulkan Sekarang</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- LOGIN SECTION -->
+  <div id="login-section">
+    <div class="card">
+      <h2><span class="icon">🔑</span>Masuk ke Ujian</h2>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:18px;">Pilih kelas Anda, lalu masukkan nama lengkap dan kode kelas yang diberikan guru.</p>
+
+      <div style="margin-bottom:14px;">
+        <label style="font-size:0.85rem;font-weight:800;color:var(--green-mid);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px;">Pilih Kelas</label>
+        <div class="class-grid" id="class-grid"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="input-name" placeholder="Tulis nama lengkap..." autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label>Kode Kelas</label>
+        <input type="text" id="input-code" placeholder="Masukkan kode rahasia..." autocomplete="off">
+      </div>
+
+      <div id="login-error" class="error-msg"></div>
+      <button class="btn-primary" onclick="doLogin()" style="margin-top:14px;width:100%;">Mulai Ujian →</button>
+
+      <div class="code-hint">
+        <strong>Petunjuk:</strong> Kode kelas diberikan oleh guru sebelum ujian dimulai. Setiap kelas memiliki kode berbeda. Jawaban tidak hilang walau refresh halaman, namun akan direset jika berpindah aplikasi selama lebih dari 1 menit.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM SECTION -->
+  <div id="exam-section" style="display:none;">
+    <div id="student-banner">
+      <div class="sinfo">
+        <span style="font-size:0.78rem;opacity:.8;">Peserta Ujian</span>
+        <strong id="banner-name">—</strong>
+      </div>
+      <div class="sclass-tag" id="banner-class">Kelas</div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div class="progress-bar-wrap"><div id="progress-bar"></div></div>
+      <div id="progress-label">0 / 60 soal dijawab</div>
+    </div>
+
+    <div id="questions-wrap"></div>
+
+    <!-- SUBMIT -->
+    <div id="submit-section">
+      <div class="summary-box">
+        <h3>📋 Ringkasan Jawaban</h3>
+        <div class="summary-row"><span>Total Soal</span><strong>60</strong></div>
+        <div class="summary-row"><span>Dijawab</span><strong id="sum-answered">0</strong></div>
+        <div class="summary-row"><span>Belum Dijawab</span><strong id="sum-unanswered" style="color:var(--red)">60</strong></div>
+        <div class="summary-row"><span>Total Poin Jika Semua Benar</span><strong>120 poin</strong></div>
+      </div>
+      <button class="btn-primary" onclick="submitExam()" id="submit-btn">Kumpulkan Jawaban ✓</button>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:10px;">Pastikan semua soal telah dijawab sebelum mengumpulkan.</p>
+    </div>
+  </div>
+
+  <!-- RESULT SECTION -->
+  <div id="result-section">
+    <div class="result-card">
+      <div class="trophy" id="result-emoji">🏆</div>
+      <h2>Ujian Selesai!</h2>
+      <div class="score-display" id="result-score">—<sup>/120</sup></div>
+      <div class="score-label" id="result-pct">— %</div>
+      <div class="result-detail">
+        <div class="rrow"><span>Nama</span><strong id="res-name">—</strong></div>
+        <div class="rrow"><span>Kelas</span><strong id="res-class">—</strong></div>
+        <div class="rrow"><span>Jawaban Benar</span><strong id="res-correct">—</strong></div>
+        <div class="rrow"><span>Jawaban Salah</span><strong id="res-wrong">—</strong></div>
+        <div class="rrow"><span>Tidak Dijawab</span><strong id="res-empty">—</strong></div>
+        <div class="rrow"><span>Skor (maks 120)</span><strong id="res-score">—</strong></div>
+      </div>
+    </div>
+
+    <div class="wa-send-box">
+      <h3>📲 Kirim Hasil ke Guru</h3>
+      <p>Tekan tombol di bawah untuk mengirimkan hasil ujian ke WhatsApp guru. Hasil ujian akan tampil setelah Anda menekan tombol.</p>
+      <a id="wa-link" href="#" class="btn-wa" target="_blank" onclick="onWaSent()">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor"><path d="M16 2C8.28 2 2 8.28 2 16c0 2.46.66 4.82 1.84 6.84L2 30l7.38-1.82A13.92 13.92 0 0 0 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm0 25.5c-2.18 0-4.28-.57-6.12-1.64l-.44-.26-4.38 1.08 1.1-4.26-.28-.46A11.47 11.47 0 0 1 4.5 16c0-6.34 5.16-11.5 11.5-11.5S27.5 9.66 27.5 16 22.34 27.5 16 27.5zm6.36-8.62c-.35-.18-2.06-1.02-2.38-1.14-.32-.12-.55-.18-.78.18-.23.35-.9 1.14-1.1 1.37-.2.23-.4.26-.74.09-.35-.18-1.47-.54-2.8-1.73-1.04-.93-1.74-2.08-1.94-2.43-.2-.35-.02-.54.15-.72.15-.15.35-.4.52-.6.17-.2.23-.35.35-.58.12-.23.06-.44-.03-.62-.09-.18-.78-1.87-1.07-2.56-.28-.67-.57-.58-.78-.59h-.66c-.23 0-.6.09-.92.44-.32.35-1.2 1.18-1.2 2.87s1.23 3.33 1.4 3.56c.18.23 2.42 3.7 5.86 5.19.82.35 1.46.56 1.96.72.82.26 1.57.22 2.16.13.66-.1 2.06-.84 2.35-1.65.29-.82.29-1.52.2-1.67-.08-.15-.3-.23-.65-.41z"/></svg>
+        Kirim Hasil via WhatsApp
+      </a>
+      <div class="sent-confirm" id="sent-confirm">
+        ✅ Terima kasih! Hasil ujian telah dikirim. Nilai Anda ditampilkan di atas.
+      </div>
+    </div>
+
+    <div class="review-section" id="review-section" style="display:none;">
+      <h3>📝 Detail Jawaban</h3>
+      <div id="review-wrap"></div>
+    </div>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<script>
+// ─── CLASS CODES ───────────────────────────────────────────
+const CLASS_CODES = {
+  'VII-A': 'QH7A-OPTIM',
+  'VII-B': 'QH7B-SABAR',
+  'VII-C': 'QH7C-AMPUN',
+  'VII-D': 'QH7D-ZUMAR',
+  'VII-E': 'QH7E-BALAD',
+  'VII-F': 'QH7F-BAQAR',
+  'VII-G': 'QH7G-RAHIM',
+};
+
+// ─── QUESTION BANK ─────────────────────────────────────────
+const ALL_QUESTIONS = [
+  // LOTS 1-40
+  {id:1,type:'LOTS',text:'QS. Az-Zumar ayat 53 berisi tentang ...',options:['Perintah untuk mendirikan shalat lima waktu','Larangan berputus asa dari rahmat Allah Swt.','Kewajiban membayar zakat bagi orang beriman','Perintah berpuasa di bulan Ramadan'],answer:1},
+  {id:2,type:'LOTS',text:'QS. Al-Baqarah ayat 153 memerintahkan agar menjadikan ... sebagai penolong.',options:['Zakat dan sedekah','Puasa dan dzikir','Sabar dan shalat','Doa dan tawakkal'],answer:2},
+  {id:3,type:'LOTS',text:'Allah Swt. bersumpah dalam QS. Al-Balad ayat 1 dengan menyebut ...',options:['Nama-nama malaikat yang mulia','Nama para nabi dan rasul','Kota Mekah (Ummul Qura)','Langit dan bumi yang diciptakan-Nya'],answer:2},
+  {id:4,type:'LOTS',text:'Dalam QS. Al-Balad ayat 4, Allah menyatakan bahwa manusia diciptakan dalam keadaan ...',options:['Sempurna dan mulia di antara makhluk','Berada dalam susah payah','Lemah dan tidak berdaya','Penuh dengan dosa dan kesalahan'],answer:1},
+  {id:5,type:'LOTS',text:'Menurut QS. Al-Balad ayat 8-9, nikmat apa yang Allah berikan kepada manusia?',options:['Harta benda dan kekuasaan','Ilmu dan hikmah','Dua mata, lidah, dan dua bibir','Akal dan nafsu yang seimbang'],answer:2},
+  {id:6,type:'LOTS',text:'Dalam QS. Al-Balad ayat 10, "dua jalan" yang ditunjukkan Allah kepada manusia adalah ...',options:['Jalan kebaikan dan jalan keburukan','Jalan surga dan jalan neraka','Jalan taat dan jalan maksiat','Jalan dunia dan jalan akhirat'],answer:0},
+  {id:7,type:'LOTS',text:'Sifat Allah yang berarti Maha Pengampun dalam QS. Az-Zumar ayat 53 disebut ...',options:['Al-Rahim','Al-Ghafur','Al-Wadud','Al-Halim'],answer:1},
+  {id:8,type:'LOTS',text:'Berdasarkan QS. Az-Zumar ayat 53, Allah mengampuni dosa-dosa manusia dengan syarat ...',options:['Melakukan haji ke Baitullah','Berpuasa setiap hari Senin dan Kamis','Bertobat dan meninggalkan perbuatan dosa','Membayar kafarat atas setiap dosa yang dilakukan'],answer:2},
+  {id:9,type:'LOTS',text:'Satu-satunya dosa yang tidak diampuni Allah Swt. (selama tidak bertobat) adalah ...',options:['Dosa zina yang dilakukan berulang kali','Dosa membunuh sesama manusia','Dosa syirik (menyekutukan Allah)','Dosa meninggalkan shalat wajib'],answer:2},
+  {id:10,type:'LOTS',text:'Menurut QS. Al-Baqarah ayat 153, Allah beserta orang-orang yang ...',options:['Beriman dan selalu bersyukur','Sabar dalam menghadapi ujian','Rajin bersedekah dan berbuat baik','Taat menjalankan perintah Allah'],answer:1},
+  {id:11,type:'LOTS',text:'Imam Al-Ghazali membagi sabar menjadi berapa macam?',options:['Dua macam','Empat macam','Tiga macam','Lima macam'],answer:2},
+  {id:12,type:'LOTS',text:'Salah satu pembagian sabar menurut Imam Al-Ghazali adalah sabar dalam ...',options:['Menuntut ilmu dan mencari rezeki','Melakukan ketaatan kepada Allah','Menghadapi godaan jin dan setan','Bersaing dalam berbuat kebaikan'],answer:1},
+  {id:13,type:'LOTS',text:'Makna sabar secara umum adalah ...',options:['Menerima segala ketentuan Allah tanpa usaha','Menahan diri dalam menanggung sesuatu penderitaan','Bersikap pasif dalam menghadapi setiap masalah','Tidak meminta pertolongan kepada siapapun'],answer:1},
+  {id:14,type:'LOTS',text:'Shalat yang dapat menjadi solusi atas kesulitan manusia adalah shalat yang dilaksanakan dengan ...',options:['Cepat agar tidak menganggu aktivitas sehari-hari','Berjama\'ah di masjid setiap waktu','Penuh kesungguhan dan menghadirkan hati (khusyuk)','Lengkap semua rukun dan syarat sahnya'],answer:2},
+  {id:15,type:'LOTS',text:'Kata "optimis" dapat berarti ...',options:['Tidak berputus asa dari rahmat dan ampunan Allah','Yakin bahwa diri sendiri tidak akan pernah berdosa','Merasa cukup dengan ibadah yang sudah dilakukan','Tidak peduli dengan dosa-dosa yang telah diperbuat'],answer:0},
+  {id:16,type:'LOTS',text:'Berdasarkan QS. Al-Baqarah (2): 45, selain sabar, cara lain meminta pertolongan kepada Allah adalah dengan ...',options:['Berpuasa dan bersedekah','Shalat yang khusyuk','Membaca Al-Qur\'an setiap hari','Berdzikir dan berdoa'],answer:1},
+  {id:17,type:'LOTS',text:'Allah Swt. memotivasi manusia agar tidak berputus asa terhadap ...',options:['Kehidupan dunia yang menyenangkan','Rahmat Allah Swt.','Pertolongan sesama manusia','Keadilan Allah di hari kiamat'],answer:1},
+  {id:18,type:'LOTS',text:'Sifat Al-Ghafur artinya ...',options:['Maha Penyayang kepada hamba-Nya','Maha Pengampun / suka mengampuni','Maha Adil dalam setiap keputusan-Nya','Maha Mengetahui segala sesuatu'],answer:1},
+  {id:19,type:'LOTS',text:'Menurut QS. An-Nisa (4): 110, siapa yang setelah berbuat kejahatan kemudian mohon ampun kepada Allah, maka akan mendapati bahwa Allah ...',options:['Maha Adil lagi Maha Bijaksana','Maha Mengetahui lagi Maha Melihat','Maha Pengampun lagi Maha Penyayang','Maha Pengasih lagi Maha Pemberi'],answer:2},
+  {id:20,type:'LOTS',text:'Dalam QS. Al-Balad ayat 6, manusia yang sombong berkata ...',options:['Tidak ada yang lebih kuat dariku','Aku telah menghabiskan harta yang banyak','Aku tidak membutuhkan pertolongan siapapun','Tidak ada yang melihat perbuatanku'],answer:1},
+  {id:21,type:'LOTS',text:'QS. Al-Baqarah merupakan surah ke berapa dalam Al-Qur\'an?',options:['Surah ke-1','Surah ke-2','Surah ke-3','Surah ke-4'],answer:1},
+  {id:22,type:'LOTS',text:'Isi pokok dari QS. Al-Balad (90): 1-10 adalah ...',options:['Peringatan Allah dan besarnya nikmat yang diberikan','Keutamaan membaca Al-Qur\'an dan menghafalnya','Larangan bersifat kikir dan perintah bersedekah','Kewajiban berjihad di jalan Allah Swt.'],answer:0},
+  {id:23,type:'LOTS',text:'Rasulullah Saw. dalam sebuah riwayat menyebutkan bahwa rahmat Allah Az-Zumar 53 adalah ayat yang paling dicintainya, karena ...',options:['Mengandung janji surga bagi orang yang sabar','Memberi harapan yang sangat besar bagi para pendosa','Menjelaskan keutamaan shalat dan dzikir','Berisi perintah berjihad di jalan Allah'],answer:1},
+  {id:24,type:'LOTS',text:'Sabar dalam menjauhi larangan-larangan Allah termasuk kategori sabar ...',options:['Sabar dalam menerima ujian dari Allah','Sabar dalam melakukan ketaatan kepada Allah','Sabar dalam menjauhi kemaksiatan','Sabar dalam menuntut ilmu pengetahuan'],answer:2},
+  {id:25,type:'LOTS',text:'Kota yang disebut dalam sumpah Allah di QS. Al-Balad adalah ...',options:['Madinah Al-Munawwarah','Yerusalem (Baitul Maqdis)','Mekah Al-Mukarramah','Thaif yang subur'],answer:2},
+  {id:26,type:'LOTS',text:'Shalat menurut QS. Al-Baqarah (2): 45 merupakan sesuatu yang berat kecuali bagi orang yang ...',options:['Kuat secara fisik dan sehat jasmani','Kaya dan tidak disibukkan pekerjaan','Khusyuk dan tunduk kepada Allah','Muda dan memiliki banyak waktu'],answer:2},
+  {id:27,type:'LOTS',text:'Salah satu keutamaan orang yang sabar adalah ....',options:['Mendapatkan balasan pahala tanpa batas','Mendapat pertolongan dari semua makhluk','Mendapat rezeki yang banyak','Mendapat kemudahan dalam mencari nafkah'],answer:0},
+  {id:28,type:'LOTS',text:'Menahan diri dari berbagai kesusahan dan menyikapinya menggunakan akal dan syariat, menjaga lisan dari menggunjing, serta menahan semua anggota tubuh dari perbuatan yang dilarang Allah disebut ....',options:['Optimis','Pesimis','Pemarah','Sabar'],answer:3},
+  {id:29,type:'LOTS',text:'Sabar berasal dari kata ṣabara – yaṣbiru yang berarti ....',options:['Optimis','Pesimis','Menahan','Memberi'],answer:2},
+  {id:30,type:'LOTS',text:'"Sungguh, Allah beserta orang-orang yang sabar." Ayat dari terjemah tersebut berbunyi ....',options:['اِنَّمَا يُوَفَّى الصّٰبِرُوْنَ','اِنَّ اللهَ مَعَ الصّٰبِرِيْنَ','وَتَذْهَبَ رِيْحُكُمْ وَاصْبِرُوْا','بَلٰى اِنْ تَصْبِرُوْا'],answer:1},
+  // Padding soal 31-40 dengan variasi dari soal yang ada
+  {id:31,type:'LOTS',text:'QS. Az-Zumar termasuk surah golongan ...',options:['Madaniyah','Makkiyah','Campuran Makkiyah-Madaniyah','Surah akhir diturunkan'],answer:1},
+  {id:32,type:'LOTS',text:'Orang yang berputus asa dari rahmat Allah termasuk orang yang ...',options:['Beriman kuat','Kafir','Zalim kepada diri sendiri','Fasiq'],answer:2},
+  {id:33,type:'LOTS',text:'QS. Al-Balad adalah surah ke berapa dalam Al-Qur\'an?',options:['Surah ke-88','Surah ke-89','Surah ke-90','Surah ke-91'],answer:2},
+  {id:34,type:'LOTS',text:'Dalam QS. Al-Balad, Allah bersumpah dengan menyebut kota Mekah untuk menunjukkan ...',options:['Keistimewaan orang Arab dibanding bangsa lain','Keagungan dan kesucian kota Mekah','Bahwa Nabi Muhammad berasal dari Mekah','Bahwa ibadah haji adalah wajib'],answer:1},
+  {id:35,type:'LOTS',text:'Manusia diciptakan "dalam susah payah" (QS. Al-Balad: 4) mengandung pelajaran bahwa ...',options:['Hidup manusia tidak ada artinya','Manusia harus sabar dan tidak mudah putus asa','Manusia tidak perlu berusaha karena sudah takdir','Allah tidak peduli kesulitan manusia'],answer:1},
+  {id:36,type:'LOTS',text:'Berdasarkan QS. Az-Zumar (39): 53, seruan "Janganlah berputus asa" ditujukan kepada ...',options:['Hanya kepada orang kafir','Orang yang baru pertama kali berbuat dosa','Hamba-hamba Allah yang melampaui batas (banyak dosa)','Orang yang belum masuk Islam'],answer:2},
+  {id:37,type:'LOTS',text:'Perintah sabar dan shalat dalam QS. Al-Baqarah (2): 153 mengajarkan bahwa dalam menghadapi masalah kita harus ...',options:['Diam dan pasrah saja','Aktif beribadah dan bersabar','Meminta pertolongan sesama manusia dulu','Menghindar dari masalah'],answer:1},
+  {id:38,type:'LOTS',text:'Menurut Imam Al-Ghazali, sabar dalam menerima musibah artinya ...',options:['Tidak boleh menangis sama sekali','Menerima dengan ikhlas tanpa menggerutu','Mencari penyebab musibah dari orang lain','Berhenti berusaha dan menyerah'],answer:1},
+  {id:39,type:'LOTS',text:'Kandungan QS. Az-Zumar (39): 53 sangat relevan bagi seseorang yang ...',options:['Belum pernah berbuat dosa','Selalu taat dan tidak pernah lalai','Merasa dosanya terlalu besar untuk diampuni','Sudah puas dengan amal ibadahnya'],answer:2},
+  {id:40,type:'LOTS',text:'Agar tobat diterima oleh Allah Swt., seseorang harus ...',options:['Membayar sedekah dalam jumlah besar','Berhenti dari dosa, menyesal, dan tidak mengulanginya','Meminta maaf kepada semua orang','Pergi haji ke Baitullah terlebih dahulu'],answer:1},
+  // HOTS 41-60
+  {id:41,type:'HOTS',text:'Perhatikan pernyataan berikut:\n(1) Seseorang yang terus menerus berbuat dosa boleh berputus asa dari ampunan Allah\n(2) Tobat yang diterima Allah adalah tobat yang disertai amal saleh\n(3) Dosa syirik tidak dapat diampuni selama pelakunya tidak bertobat\n(4) Shalat yang bisa mengatasi kesulitan hanya shalat sunnah malam\n\nPernyataan yang BENAR sesuai berdasarkan materi bab V adalah ...',options:['Pernyataan (1) dan (3)','Pernyataan (2) dan (3)','Pernyataan (2) dan (4)','Pernyataan (1) dan (4)'],answer:1},
+  {id:42,type:'HOTS',text:'Seorang remaja bernama Rafi pernah berbuat banyak kesalahan dan merasa dosanya terlalu besar untuk diampuni. Berdasarkan isi QS. Az-Zumar (39): 53, sikap yang seharusnya dilakukan Rafi adalah ...',options:['Terus menyesali perbuatannya dan menjauh dari Allah karena malu','Bertobat sungguh-sungguh dan tidak berputus asa dari rahmat Allah','Menunggu sampai merasa cukup baik sebelum kembali beribadah','Memperbanyak sedekah agar Allah segera mengampuninya'],answer:1},
+  {id:43,type:'HOTS',text:'Keterkaitan antara QS. Az-Zumar (39): 53 dan QS. Al-Baqarah (2): 153 yang paling tepat adalah ...',options:['Keduanya sama-sama mengajarkan larangan bersifat kikir dan sombong','Keduanya mengajarkan agar optimis meraih ampunan Allah sambil menjadikan sabar dan shalat sebagai penolong','Keduanya berisi tentang hukuman bagi orang yang meninggalkan shalat','Keduanya mengajarkan agar menghindari pergaulan dengan orang yang berdosa'],answer:1},
+  {id:44,type:'HOTS',text:'Andi setiap kali menghadapi ujian sekolah yang sulit, ia selalu mengerjakan shalat terlebih dahulu. Perilaku Andi mencerminkan pengamalan ...',options:['QS. Al-Balad (90): 10 tentang dua jalan yang ditunjukkan Allah','QS. Az-Zumar (39): 53 tentang larangan berputus asa','QS. Al-Baqarah (2): 153 tentang menjadikan shalat sebagai penolong','QS. Al-Furqan (25): 70 tentang penggantian keburukan dengan kebaikan'],answer:2},
+  {id:45,type:'HOTS',text:'Analisis yang tepat tentang mengapa Allah bersumpah dengan kota Mekah dalam QS. Al-Balad ayat 1 adalah ...',options:['Karena Mekah adalah kota terkaya di dunia dan penuh kemewahan','Untuk mengingatkan keagungan kedudukan kota Mekah sebagai kota suci','Karena Mekah adalah tempat kelahiran semua nabi dan rasul','Untuk membuktikan bahwa Islam berasal dari tanah Arab'],answer:1},
+  {id:46,type:'HOTS',text:'Perhatikan kisah berikut: "Seorang wanita pezina mengisi sepatunya dengan air untuk memberi minum anjing yang kehausan, lalu Allah mengampuninya." Pelajaran (ibrah) utama yang dapat dipetik adalah ...',options:['Allah hanya mengampuni dosa-dosa kecil saja dalam kehidupan','Ampunan Allah sangat luas; perbuatan baik sekecil apapun dibalas dengan balasan yang besar','Kasih sayang kepada binatang lebih utama dari ibadah ritual','Perbuatan baik kepada sesama makhluk menghapus seluruh dosa tanpa perlu tobat'],answer:1},
+  {id:47,type:'HOTS',text:'Jika seseorang telah berbuat syirik kemudian ia bertobat dengan sungguh-sungguh dan tidak mengulanginya lagi, maka berdasarkan QS. Az-Zumar (39): 53, hal yang terjadi adalah ...',options:['Tobatnya tidak akan diterima karena syirik adalah dosa terbesar','Tobatnya diterima karena syarat dosa syirik tidak diampuni hanya berlaku jika tidak bertobat','Ia harus melakukan ibadah haji terlebih dahulu agar tobatnya diterima','Ia harus mendapat pengampunan dari para ulama sebelum tobatnya sah'],answer:1},
+  {id:48,type:'HOTS',text:'Perbandingan antara sabar dalam melakukan ketaatan dengan sabar dalam menerima musibah menurut Imam Al-Ghazali yang paling tepat adalah ...',options:['Keduanya sama-sama merupakan kewajiban, namun sabar dalam ketaatan pahalanya lebih besar','Sabar dalam ketaatan bersifat aktif (terus beribadah), sedangkan sabar menerima musibah bersifat pasif (menerima dengan ikhlas)','Sabar dalam musibah lebih utama karena merupakan ujian langsung dari Allah Swt.','Sabar dalam ketaatan hanya berlaku untuk ibadah wajib, sedangkan sabar musibah berlaku untuk semua kondisi'],answer:1},
+  {id:49,type:'HOTS',text:'Seorang murid bertanya: "Apakah orang yang banyak dosanya masih layak berharap ampunan Allah?" Jawaban yang paling sesuai dengan kandungan Bab V adalah ...',options:['Tidak, karena Allah hanya mengampuni orang yang tidak terlalu banyak dosanya','Ya, selama dosa itu bukan dosa syirik dan ia bersedia bertobat','Ya, tetapi harus terlebih dahulu menjalani hukuman atas dosa-dosanya','Tergantung pada banyaknya amal kebaikan yang pernah dilakukannya'],answer:1},
+  {id:50,type:'HOTS',text:'Fenomena banyaknya orang yang putus asa dan tidak mau bertobat karena merasa dosanya sudah terlalu banyak, disangkal oleh ayat ...',options:['QS. Al-Balad (90): 4 tentang manusia diciptakan susah payah','QS. Az-Zumar (39): 53 yang melarang berputus asa dari rahmat Allah','QS. Al-Baqarah (2): 153 tentang sabar dan shalat sebagai penolong','QS. An-Nisa (4): 145 tentang orang munafik di neraka'],answer:1},
+  {id:51,type:'HOTS',text:'Evaluasi terhadap pernyataan: "Seseorang cukup sabar saja tanpa perlu shalat untuk mendapat pertolongan Allah." Berdasarkan QS. Al-Baqarah (2): 153, pernyataan tersebut ...',options:['Benar, karena sabar saja sudah cukup sebagai penolong','Benar, asalkan sabarnya tulus dan ikhlas karena Allah','Kurang tepat, karena Allah memerintahkan kombinasi sabar dan shalat sebagai penolong','Benar, karena shalat hanya diwajibkan bagi yang mampu secara fisik'],answer:2},
+  {id:52,type:'HOTS',text:'Dalam QS. Al-Balad ayat 5, ayat ini mengkritik sikap manusia yang menyangka tidak ada yang berkuasa atasnya. Penerapan nilai ayat ini dalam kehidupan modern adalah ...',options:['Tidak boleh bersaing dan berkompetisi dengan sesama manusia','Manusia tidak boleh merasa paling hebat dan harus sadar bahwa Allah Maha Kuasa atas segalanya','Sebaiknya menyerahkan semua urusan kepada Allah tanpa berusaha','Kesuksesan dunia tidak perlu dikejar karena semua sudah ditentukan Allah'],answer:1},
+  {id:53,type:'HOTS',text:'Berdasarkan kandungan ketiga surah dalam Bab V, urutan langkah yang benar bagi seseorang yang telah berbuat dosa adalah ...',options:['Menyesal → menghukum diri sendiri → berharap ampunan Allah → beramal baik','Optimis → bertobat dengan sungguh-sungguh → sabar dan shalat → beramal saleh','Bersedekah → berpuasa → berdoa → mengharap ampunan Allah','Menjauhi masjid karena malu → memperbaiki diri sendiri → baru kembali beribadah'],answer:1},
+  {id:54,type:'HOTS',text:'Kaitan antara sifat Allah Al-Ghafur (Maha Pengampun) dengan perintah optimis dalam QS. Az-Zumar (39): 53 adalah ...',options:['Karena Allah Al-Ghafur maka manusia boleh terus berbuat dosa tanpa khawatir','Karena Allah Al-Ghafur maka manusia harus optimis bahwa tobat akan diterima dan tidak boleh berputus asa','Karena Allah Al-Ghafur maka tidak perlu melakukan tobat yang disertai penyesalan','Karena Allah Al-Ghafur maka ampunan Allah hanya untuk dosa-dosa kecil saja'],answer:1},
+  {id:55,type:'HOTS',text:'Seorang siswa berargumen: "QS. Al-Balad ayat 10 menunjukkan dua jalan, maka manusia bebas memilih jalan keburukan." Bantahan yang tepat berdasarkan isi Bab V adalah ...',options:['Benar, Allah memang memberi kebebasan penuh kepada manusia tanpa konsekuensi apapun','Salah, karena Allah menunjukkan dua jalan untuk diuji, dan seluruh amal perbuatan akan mendapat balasannya sesuai QS. Al-Balad secara keseluruhan','Benar, asalkan manusia mau bertobat setelah melakukan keburukan','Salah, karena manusia tidak punya kebebasan memilih dalam pandangan Islam'],answer:1},
+  {id:56,type:'HOTS',text:'Hikmah diberikannya manusia dua mata, lidah, dan dua bibir (QS. Al-Balad: 8-9) dikaitkan dengan sikap optimis dan sabar adalah ...',options:['Manusia tidak perlu bersyukur karena nikmat itu sudah semestinya diterima','Nikmat tersebut menjadi sarana manusia untuk memilih jalan kebaikan, dan harus disyukuri dengan sabar dan optimis dalam ketaatan','Nikmat indera hanya dimiliki oleh manusia yang shaleh dan taat kepada Allah','Manusia yang tidak menggunakan inderanya dengan baik pasti masuk neraka'],answer:1},
+  {id:57,type:'HOTS',text:'Perbedaan antara berputus asa dari rahmat Allah dengan sikap hati-hati agar tidak berbuat dosa adalah ...',options:['Keduanya sama saja karena sama-sama menjauhkan diri dari dosa','Berputus asa adalah dosa karena mengingkari keluasan rahmat Allah, sedangkan berhati-hati dari dosa adalah perintah Allah yang wajib dilakukan','Hati-hati dari dosa adalah sikap yang berlebihan, yang penting tidak berputus asa','Berputus asa diperbolehkan bagi pendosa besar agar mereka lebih bersungguh-sungguh bertobat'],answer:1},
+  {id:58,type:'HOTS',text:'Relevansi kandungan Bab V dengan fenomena kenakalan remaja masa kini yang paling tepat adalah ...',options:['Remaja yang sudah terlanjur nakal tidak perlu diajarkan agama karena sudah terlambat','Dengan memahami bahwa Allah Maha Pengampun, remaja yang pernah salah tetap bisa bangkit dan memperbaiki diri melalui tobat, sabar, dan shalat','Kenakalan remaja tidak berkaitan dengan pemahaman agama sama sekali','Remaja yang nakal harus dihukum berat agar jera dan tidak mengulangi perbuatannya'],answer:1},
+  {id:59,type:'HOTS',text:'Kesimpulan yang tepat dari keterkaitan antara QS. Al-Balad (90): 1-10, QS. Az-Zumar (39): 53, dan QS. Al-Baqarah (2): 153 adalah ...',options:['Ketiga surah mengajarkan pentingnya jihad dan perjuangan di jalan Allah','Manusia diciptakan dalam kondisi susah payah, namun dengan optimis dan tidak berputus asa dari rahmat Allah, serta menjadikan sabar dan shalat sebagai penolong, manusia dapat menggapai ampunan Allah','Ketiga surah hanya membahas tentang keutamaan kota Mekah dan ibadah haji','Manusia pada dasarnya lemah, dan hanya orang yang sempurna amalnya yang akan mendapat ampunan Allah'],answer:1},
+  {id:60,type:'HOTS',text:'Penerapan nilai Bab V dalam kehidupan sehari-hari yang paling komprehensif dan benar adalah ...',options:['Cukup merasa optimis saja tanpa perlu melakukan tobat dan perubahan nyata dalam perilaku','Meyakini ampunan Allah, segera bertobat dari kesalahan, tidak berputus asa, menjadikan sabar dan shalat sebagai penolong, dan senantiasa memperbaiki diri dengan amal saleh','Hanya bersabar dalam menghadapi musibah dan ujian dari Allah tanpa perlu berbuat kebaikan lain','Mengampuni diri sendiri atas semua kesalahan tanpa perlu minta maaf kepada orang yang dirugikan'],answer:1},
+];
+
+// ─── STATE ─────────────────────────────────────────────────
+let state = {
+  loggedIn: false,
+  name: '',
+  kelas: '',
+  answers: {},        // {questionId: optionIndex}
+  shuffledIds: [],
+  submitted: false,
+  waSent: false,
+  score: 0,
+  timerStart: null,
+  timerElapsed: 0,
+};
+const DURATION = 60 * 60; // 60 minutes in seconds
+let timerInterval = null;
+let awayTimeout = null;
+const WA_NUMBER = '62895339542708';
+
+// ─── PERSISTENCE (sessionStorage, cleared on tab close or 1min away) ───
+function saveState() {
+  sessionStorage.setItem('ulbab5_state', JSON.stringify(state));
+}
+function loadState() {
+  try {
+    const s = sessionStorage.getItem('ulbab5_state');
+    if (s) {
+      const parsed = JSON.parse(s);
+      Object.assign(state, parsed);
+      return true;
+    }
+  } catch(e) {}
+  return false;
+}
+function clearState() {
+  sessionStorage.removeItem('ulbab5_state');
+}
+
+// Detect visibility change → clear answers after 1 min away
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (state.loggedIn && !state.submitted) {
+      awayTimeout = setTimeout(() => {
+        // Reset answers only
+        state.answers = {};
+        saveState();
+        if (!state.submitted) {
+          renderQuestions();
+          updateProgress();
+          updateSummary();
+        }
+      }, 60000);
+    }
+  } else {
+    if (awayTimeout) { clearTimeout(awayTimeout); awayTimeout = null; }
+  }
+});
+
+// ─── INIT ───────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildClassGrid();
+
+  if (loadState() && state.loggedIn) {
+    if (state.submitted) {
+      showResult();
+    } else {
+      startExam(true);
+    }
+  }
+});
+
+// ─── CLASS GRID ─────────────────────────────────────────────
+let selectedClass = '';
+function buildClassGrid() {
+  const grid = document.getElementById('class-grid');
+  Object.keys(CLASS_CODES).forEach(kls => {
+    const btn = document.createElement('button');
+    btn.className = 'class-btn';
+    btn.textContent = kls;
+    btn.onclick = () => {
+      document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedClass = kls;
+    };
+    grid.appendChild(btn);
+  });
+}
+
+// ─── LOGIN ──────────────────────────────────────────────────
+function doLogin() {
+  const name = document.getElementById('input-name').value.trim();
+  const code = document.getElementById('input-code').value.trim().toUpperCase();
+  const err = document.getElementById('login-error');
+
+  if (!selectedClass) { err.textContent = '⚠️ Pilih kelas terlebih dahulu!'; return; }
+  if (!name) { err.textContent = '⚠️ Nama tidak boleh kosong!'; return; }
+  if (!code) { err.textContent = '⚠️ Masukkan kode kelas!'; return; }
+  if (CLASS_CODES[selectedClass] !== code) {
+    err.textContent = '❌ Kode kelas salah. Coba lagi!'; return;
+  }
+  err.textContent = '';
+
+  state.name = name;
+  state.kelas = selectedClass;
+  state.loggedIn = true;
+  state.answers = {};
+  state.submitted = false;
+  state.waSent = false;
+  state.timerStart = Date.now();
+  state.timerElapsed = 0;
+  state.shuffledIds = shuffle([...ALL_QUESTIONS.map(q => q.id)]);
+  saveState();
+  startExam(false);
+}
+
+// ─── SHUFFLE ────────────────────────────────────────────────
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ─── START EXAM ─────────────────────────────────────────────
+function startExam(resume) {
+  document.getElementById('login-section').style.display = 'none';
+  document.getElementById('exam-section').style.display = 'block';
+
+  const banner = document.getElementById('student-banner');
+  banner.style.display = 'flex';
+  document.getElementById('banner-name').textContent = state.name;
+  document.getElementById('banner-class').textContent = state.kelas;
+
+  document.getElementById('timer-bar-wrap').style.display = 'flex';
+
+  if (!resume) {
+    state.timerStart = Date.now();
+    state.timerElapsed = 0;
+  }
+  startTimer();
+  renderQuestions();
+  updateProgress();
+  updateSummary();
+}
+
+// ─── TIMER ──────────────────────────────────────────────────
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(tickTimer, 1000);
+  tickTimer();
+}
+
+function tickTimer() {
+  const elapsed = state.timerElapsed + Math.floor((Date.now() - state.timerStart) / 1000);
+  const remaining = Math.max(0, DURATION - elapsed);
+
+  const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+  const s = String(remaining % 60).padStart(2, '0');
+  document.getElementById('timer-display').textContent = `${m}:${s}`;
+
+  const pct = (remaining / DURATION) * 100;
+  const bar = document.getElementById('timer-progress');
+  bar.style.width = pct + '%';
+  bar.style.background = remaining < 300 ? '#e74c3c' : remaining < 600 ? '#f39c12' : 'var(--gold-light)';
+
+  if (remaining <= 0) {
+    clearInterval(timerInterval);
+    document.getElementById('timeout-overlay').style.display = 'flex';
+  }
+
+  // save elapsed every 10s
+  if (elapsed % 10 === 0) {
+    state.timerElapsed = elapsed;
+    state.timerStart = Date.now();
+    saveState();
+  }
+}
+
+// ─── RENDER QUESTIONS ────────────────────────────────────────
+function renderQuestions() {
+  const wrap = document.getElementById('questions-wrap');
+  wrap.innerHTML = '';
+
+  const qMap = {};
+  ALL_QUESTIONS.forEach(q => { qMap[q.id] = q; });
+
+  let currentType = null;
+  state.shuffledIds.forEach((qid, idx) => {
+    const q = qMap[qid];
+    if (!q) return;
+
+    if (q.type !== currentType) {
+      currentType = q.type;
+      const lbl = document.createElement('div');
+      lbl.className = 'section-label ' + q.type.toLowerCase();
+      lbl.textContent = q.type === 'LOTS' ? '📘 Soal LOTS – Lower Order Thinking Skills' : '🔥 Soal HOTS – Higher Order Thinking Skills';
+      wrap.appendChild(lbl);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'question-card' + (state.answers[qid] !== undefined ? ' answered' : '');
+    card.id = 'qcard-' + qid;
+
+    const letters = ['A','B','C','D'];
+    // Shuffle options per question (but keep track of correct)
+    const origOpts = q.options.map((o, i) => ({text: o, isCorrect: i === q.answer}));
+    // use stable shuffle per question id
+    const shuffledOpts = stableShuffleOpts(origOpts, qid);
+
+    const optsHtml = shuffledOpts.map((opt, oi) => `
+      <label class="option-label">
+        <input type="radio" name="q${qid}" value="${oi}" ${state.answers[qid] === oi ? 'checked' : ''} onchange="onAnswer(${qid}, ${oi}, ${opt.isCorrect})">
+        <span class="option-letter">${letters[oi]}</span>
+        <span>${escHtml(opt.text)}</span>
+      </label>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-num">Soal ${idx + 1} <span class="pts">2 poin</span></div>
+      <div class="q-text">${escHtml(q.text).replace(/\n/g, '<br>')}</div>
+      <div class="options">${optsHtml}</div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+// Stable shuffle of options using question id as seed
+function stableShuffleOpts(opts, seed) {
+  const arr = [...opts];
+  let s = seed * 9301 + 49297;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── ON ANSWER ───────────────────────────────────────────────
+// We store {qid: {selectedIdx, isCorrect}}
+function onAnswer(qid, selectedIdx, isCorrect) {
+  state.answers[qid] = {selectedIdx, isCorrect};
+  saveState();
+
+  const card = document.getElementById('qcard-' + qid);
+  if (card) {
+    card.classList.add('answered');
+    card.classList.remove('unanswered-warn');
+  }
+  updateProgress();
+  updateSummary();
+}
+
+// ─── PROGRESS ────────────────────────────────────────────────
+function updateProgress() {
+  const total = ALL_QUESTIONS.length;
+  const answered = Object.keys(state.answers).length;
+  const pct = (answered / total) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `${answered} / ${total} soal dijawab`;
+}
+
+function updateSummary() {
+  const total = ALL_QUESTIONS.length;
+  const answered = Object.keys(state.answers).length;
+  document.getElementById('sum-answered').textContent = answered;
+  document.getElementById('sum-unanswered').textContent = total - answered;
+}
+
+// ─── SUBMIT ──────────────────────────────────────────────────
+function submitExam() {
+  const total = ALL_QUESTIONS.length;
+  const answered = Object.keys(state.answers).length;
+  const unanswered = total - answered;
+
+  if (unanswered > 0) {
+    const confirm = window.confirm(`Masih ada ${unanswered} soal yang belum dijawab. Lanjutkan pengumpulan?`);
+    if (!confirm) {
+      // Highlight unanswered
+      ALL_QUESTIONS.forEach(q => {
+        const card = document.getElementById('qcard-' + q.id);
+        if (card && state.answers[q.id] === undefined) {
+          card.classList.add('unanswered-warn');
+          card.scrollIntoView({behavior: 'smooth', block: 'center'});
+        }
+      });
+      return;
+    }
+  }
+
+  finishExam();
+}
+
+function autoSubmit() {
+  document.getElementById('timeout-overlay').style.display = 'none';
+  finishExam();
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+
+  // Calculate score
+  let correct = 0;
+  ALL_QUESTIONS.forEach(q => {
+    const a = state.answers[q.id];
+    if (a && a.isCorrect) correct++;
+  });
+  const answered = Object.keys(state.answers).length;
+  const wrong = answered - correct;
+  const empty = ALL_QUESTIONS.length - answered;
+  const score = correct * 2;
+
+  state.submitted = true;
+  state.score = score;
+  state.correct = correct;
+  state.wrong = wrong;
+  state.empty = empty;
+  saveState();
+
+  document.getElementById('exam-section').style.display = 'none';
+  document.getElementById('timer-bar-wrap').style.display = 'none';
+  showResult();
+}
+
+// ─── RESULT ──────────────────────────────────────────────────
+function showResult() {
+  document.getElementById('result-section').style.display = 'block';
+
+  const s = state.score || 0;
+  const pct = Math.round((s / 120) * 100);
+
+  document.getElementById('result-score').innerHTML = `${s}<sup>/120</sup>`;
+  document.getElementById('result-pct').textContent = `Nilai: ${pct}%`;
+  document.getElementById('res-name').textContent = state.name;
+  document.getElementById('res-class').textContent = state.kelas;
+  document.getElementById('res-correct').textContent = (state.correct || 0) + ' soal';
+  document.getElementById('res-wrong').textContent = (state.wrong || 0) + ' soal';
+  document.getElementById('res-empty').textContent = (state.empty || 0) + ' soal';
+  document.getElementById('res-score').textContent = s + ' poin';
+
+  const emoji = pct >= 90 ? '🏆' : pct >= 75 ? '🌟' : pct >= 60 ? '👍' : '📚';
+  document.getElementById('result-emoji').textContent = emoji;
+
+  // Build WA message
+  const msg = buildWAMessage();
+  const waUrl = `https://wa.me/${WA_NUMBER.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('wa-link').href = waUrl;
+}
+
+function buildWAMessage() {
+  const s = state;
+  const pct = Math.round(((s.score||0) / 120) * 100);
+  const date = new Date().toLocaleString('id-ID', {dateStyle:'full', timeStyle:'short'});
+  return `📋 *HASIL ULANGAN HARIAN*
+Mata Pelajaran: Al-Qur'an Hadis
+Bab V: Optimis & Sabar dalam Menggapai Ampunan Allah
+
+👤 Nama: ${s.name}
+🏫 Kelas: ${s.kelas}
+📅 Waktu: ${date}
+
+✅ Jawaban Benar: ${s.correct || 0} soal
+❌ Jawaban Salah: ${s.wrong || 0} soal
+⭕ Tidak Dijawab: ${s.empty || 0} soal
+🎯 Skor: ${s.score || 0} / 120 poin (${pct}%)
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.`;
+}
+
+function onWaSent() {
+  state.waSent = true;
+  saveState();
+  setTimeout(() => {
+    document.getElementById('sent-confirm').style.display = 'block';
+    document.getElementById('review-section').style.display = 'block';
+    buildReview();
+  }, 1500);
+}
+
+// ─── REVIEW ──────────────────────────────────────────────────
+function buildReview() {
+  const wrap = document.getElementById('review-wrap');
+  wrap.innerHTML = '';
+  const qMap = {};
+  ALL_QUESTIONS.forEach(q => { qMap[q.id] = q; });
+  const letters = ['A','B','C','D'];
+
+  state.shuffledIds.forEach((qid, idx) => {
+    const q = qMap[qid];
+    if (!q) return;
+    const ans = state.answers[qid];
+    const isCorrect = ans && ans.isCorrect;
+
+    const origOpts = q.options.map((o, i) => ({text: o, isCorrect: i === q.answer}));
+    const shuffledOpts = stableShuffleOpts(origOpts, qid);
+    const correctIdx = shuffledOpts.findIndex(o => o.isCorrect);
+    const selectedIdx = ans ? ans.selectedIdx : null;
+
+    const div = document.createElement('div');
+    div.className = 'review-q ' + (ans === undefined ? '' : isCorrect ? 'correct' : 'wrong');
+    div.innerHTML = `
+      <div class="r-label">${ans === undefined ? '⭕ Tidak Dijawab' : isCorrect ? '✅ Benar' : '❌ Salah'} — Soal ${idx + 1}</div>
+      <div class="r-text">${escHtml(q.text.substring(0,120))}${q.text.length>120?'…':''}</div>
+      <div class="r-ans">
+        ${selectedIdx !== null ? `<span class="${isCorrect?'correct-ans':'wrong-ans'}">Jawaban Anda: ${letters[selectedIdx]}. ${escHtml(shuffledOpts[selectedIdx].text.substring(0,60))}</span>` : ''}
+        ${!isCorrect && ans !== undefined ? `<br><span class="correct-ans">Jawaban Benar: ${letters[correctIdx]}. ${escHtml(shuffledOpts[correctIdx].text.substring(0,60))}</span>` : ''}
+        ${ans === undefined ? `<span class="correct-ans">Jawaban Benar: ${letters[correctIdx]}. ${escHtml(shuffledOpts[correctIdx].text.substring(0,60))}</span>` : ''}
+      </div>
+    `;
+    wrap.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
